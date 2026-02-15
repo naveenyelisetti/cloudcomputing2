@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1>User Profile</h1>
+          <p class="subtitle">Your saved details + file upload/word count.</p>
+        </div>
+        <div class="nav">
+          <a href="/login">Re-login</a>
+          <a href="/">New user</a>
+        </div>
+      </div>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash">
+            {% for msg in messages %}• {{ msg }}<br>{% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <div class="kv"><div class="k">Username</div><div>{{ user[0] }}</div></div>
+      <div class="kv"><div class="k">First Name</div><div>{{ user[2] }}</div></div>
+      <div class="kv"><div class="k">Last Name</div><div>{{ user[3] }}</div></div>
+      <div class="kv"><div class="k">Email</div><div>{{ user[4] }}</div></div>
+      <div class="kv"><div class="k">Address</div><div>{{ user[5] }}</div></div>
+
+      <hr>
+
+      <h1 style="font-size:18px; margin:0 0 10px;">Upload Limerick.txt</h1>
+      <form method="POST" action="/upload/{{ user[0] }}" enctype="multipart/form-data">
+        <div class="field">
+          <label>Select a .txt file</label>
+          <input type="file" name="file" accept=".txt" required>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Upload</button>
+          {% if wordcount is not none %}
+            <a class="btn secondary" href="/download/{{ user[0] }}" style="text-decoration:none; display:inline-block;">Download</a>
+          {% endif %}
+        </div>
+      </form>
+
+      <div style="margin-top:12px;">
+        {% if wordcount is not none %}
+          <div class="kv"><div class="k">Uploaded file</div><div>{{ user[6] }}</div></div>
+          <div class="kv"><div class="k">Word count</div><div>{{ wordcount }}</div></div>
+        {% else %}
+          <p class="small">No file uploaded yet. Upload Limerick.txt to see the word count and download it.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>

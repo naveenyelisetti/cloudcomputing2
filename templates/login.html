@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1>Re-login</h1>
+          <p class="subtitle">Enter username and password to retrieve your profile.</p>
+        </div>
+        <div class="nav">
+          <a href="/">Register</a>
+        </div>
+      </div>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash">
+            {% for msg in messages %}• {{ msg }}<br>{% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="/login" autocomplete="off">
+        <div class="form-grid">
+          <div class="field">
+            <label>Username</label>
+            <input type="text" name="username" required>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" name="password" required>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Login</button>
+          <a class="btn secondary" href="/" style="text-decoration:none; display:inline-block;">Back</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
